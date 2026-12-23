@@ -5,15 +5,19 @@
 **UnoR4 WiFi** (esp32s3) platform to support ayab webapp development
 
 ## Features
+- [ayabAsync-firmware](https://github.com/jpcornil-git/ayabAsync-firmware) (stored on flash and loaded on RA4M1 MCU)
 - WiFi connectivity
     - STA mode with DHCP client for normal operations
     - AP mode with DHCP server when there is no WiFi or to configure WiFi
 - mDNS server to access device by name rather than IP address (default=ayab.local) 
-- websocket communication enabling ayab api over a network (with webapp or ayab-desktop)
+- websocket communication enabling ayab api over a network (with embedded/external webapp or ayab-desktop)
 - USB serial communication (legacy/wired mode)
-- http server to access the ayab webapp
+- http server to access the embedded [ayab-webapp](https://github.com/jpcornil-git/ayab-webapp)
 - LITTLEFS file system to store http server files (html, css, js, ...)
-- Over-The-Air (OTA) updates for esp32 firmware, ayab (RA4M1) firmware or LITTLEFS (partition or individual files)
+- Over-The-Air (OTA) updates for:
+    - esp32 firmware
+    - ayabAsync (RA4M1) firmware
+    - LITTLEFS file system (full partition or individual files)
 
 ## How to build
 - Clone this repository
@@ -22,6 +26,7 @@
         ``` bash
         > source <idf path >/esp-idf/export.sh
         ```
+    - Check desired ayabAsync-firmware and ayab-webapp versions in external-artifacts.json
     - Build project
         ``` bash
         > idf.py build
@@ -35,6 +40,10 @@
 
 ## Serial monitor (system logs)
 Connect the UnoR4 USB interface to your computer and start a serial console (minicom, putty, ...) or a webserial application with a baud rate set to 115200 for the corresponding port.
+
+This USB interface opens two serial ports:
+- One for AYAB communication, e.g. /dev/ttyUSB0
+- One for system logs, e.g. /dev/ttyUSB1 
 
 ## Flash Update
 ### Install ayab-esp32
