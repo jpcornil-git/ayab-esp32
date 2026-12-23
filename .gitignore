@@ -8,9 +8,6 @@ managed_components/
 sdkconfig
 sdkconfig.old
 
-# idf-component-manager output
-dependencies.lock
-
 # imported components
 external_artifacts/
 

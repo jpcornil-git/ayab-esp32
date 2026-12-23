@@ -2,7 +2,7 @@
     "webapp": {
         "repo": "jpcornil-git/ayab-webapp",
         "version": "v1.0.0",
-        "type": "dev"
+        "type": "prod"
     },
     "firmware": {
         "repo": "jpcornil-git/ayabAsync-firmware",
