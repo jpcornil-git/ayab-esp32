@@ -5,8 +5,8 @@ Reads versions and webapp build type (dev/prod) from a top-level JSON config
 file (default: external-artifacts.json):
 
 - Webapp: downloads app-<version>-<type>.zip, extracts it into a temporary
-  staging directory (skipping denylisted paths such as index.html,
-  dist/main.js, and dist/main.js.map), and replaces <data-dir>/www.
+  staging directory (skipping denylisted paths such as dist/main.js and
+  dist/main.js.map), and replaces <data-dir>/www.
 - Firmware: downloads firmware_r4_<x_y_z>.bin and saves it as
   <data-dir>/firmware.bin.
 """
@@ -131,7 +131,6 @@ class WebAppAsset:
     name = "webapp"
     EXCLUDED_PATHS = frozenset(
         {
-            ("index.html",),
             ("dist", "main.js"),
             ("dist", "main.js.map"),
         }

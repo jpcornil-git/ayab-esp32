@@ -1,5 +1,5 @@
-import { initializeApp as initializeExternalApp } from './dist/app.js';
-import { insertUIEsp32Tabs, UIEsp32 } from './esp32/UIEsp32.js';
+import { initializeApp as initializeExternalApp } from './app.js';
+import { insertUIEsp32Tabs, UIEsp32 } from '../esp32/UIEsp32.js';
 
 function initializeApp() {
     // Add the ESP32 tabs to the UI before the external App binds tab navigation
