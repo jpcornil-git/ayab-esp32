@@ -1,4 +1,10 @@
-function uploadFile() {
+export function getSelectedRowIds(className = 'row-checkbox') {
+    return Array.from(document.querySelectorAll(`.${className}:checked`))
+        .map((checkbox) => checkbox.dataset.id)
+        .filter((id) => Boolean(id));
+}
+
+export function uploadFile(onComplete = () => {}) {
     var filePath = document.getElementById("littlefsFilepath").value;
     var upload_path = `/upload/${filePath}`;
     var fileInput = document.getElementById("littlefsFileInput").files;
@@ -32,7 +38,7 @@ function uploadFile() {
                 document.getElementById("littlefsFileInput").disabled = false;
                 document.getElementById("littlefsFilepath").disabled = false;
                 document.getElementById("littlefsUploadButton").disabled = false;
-                menuGo("tools");          
+                onComplete();
             }
         };
         xhr.open("POST", upload_path, true);
@@ -40,7 +46,7 @@ function uploadFile() {
     }
 }
 
-function uploadBinary(fileInput) {
+export function uploadBinary(fileInput) {
     const abortButton = document.getElementById("otaAbortButton");
     const otaProgressContainer = document.getElementById("otaProgressContainer");
     const progressBar = document.getElementById("otaProgressBar");

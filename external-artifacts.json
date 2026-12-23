@@ -1,0 +1,11 @@
+{
+    "webapp": {
+        "repo": "jpcornil-git/ayab-webapp",
+        "version": "v1.0.0",
+        "type": "dev"
+    },
+    "firmware": {
+        "repo": "jpcornil-git/ayabAsync-firmware",
+        "version": "v1.1.6"
+    }
+}
